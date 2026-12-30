@@ -34,7 +34,7 @@ def overall_fg_pct(logs):
     attempts, made = total_stats(logs)
     if attempts == 0:
         return 0.0
-    return (made / attempts) * 100
+    return (made / (attempts + made)) * 100  # 故意寫錯：分母誤加總命中數
 
 
 def best_drill(logs):

@@ -1,4 +1,4 @@
-"""籃球投籃練習紀錄：功能分支第一版（新增最佳命中率項目）。"""
+"""籃球投籃練習紀錄：功能分支第二版（加入輸入驗證與零出手防呆）。"""
 
 PRACTICE_LOGS = [
     {"drill": "罰球訓練", "attempts": 20, "made": 16},
@@ -21,9 +21,19 @@ def overall_fg_pct(logs):
 
 
 def best_drill(logs):
-    if not logs:
+    valid_logs = []
+    for item in logs:
+        attempts = item.get("attempts")
+        made = item.get("made")
+        if type(attempts) is not int or type(made) is not int:
+            raise ValueError("出手數與命中數都必須是整數")
+        if attempts < 0 or made < 0 or made > attempts:
+            raise ValueError("命中數不可為負數，且不可大於出手數")
+        if attempts > 0:
+            valid_logs.append(item)
+    if not valid_logs:
         return None
-    return max(logs, key=lambda item: item["made"] / item["attempts"])
+    return max(valid_logs, key=lambda item: item["made"] / item["attempts"])
 
 
 if __name__ == "__main__":

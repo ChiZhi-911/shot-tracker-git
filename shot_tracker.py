@@ -1,4 +1,4 @@
-"""籃球投籃練習紀錄：第二版（新增整體投籃命中率）。"""
+"""籃球投籃練習紀錄：功能分支第一版（新增最佳命中率項目）。"""
 
 PRACTICE_LOGS = [
     {"drill": "罰球訓練", "attempts": 20, "made": 16},
@@ -20,8 +20,18 @@ def overall_fg_pct(logs):
     return (made / attempts) * 100
 
 
+def best_drill(logs):
+    if not logs:
+        return None
+    return max(logs, key=lambda item: item["made"] / item["attempts"])
+
+
 if __name__ == "__main__":
     attempts, made = total_stats(PRACTICE_LOGS)
+    top = best_drill(PRACTICE_LOGS)
     print(f"總出手數：{attempts} 球")
     print(f"總命中數：{made} 球")
     print(f"整體命中率：{overall_fg_pct(PRACTICE_LOGS):.1f}%")
+    if top:
+        top_pct = (top["made"] / top["attempts"]) * 100
+        print(f"命中率最佳項目：{top['drill']}（{top_pct:.1f}%）")
